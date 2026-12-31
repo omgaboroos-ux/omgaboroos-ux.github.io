@@ -1,0 +1,16 @@
+# Credits of "Ten Second Cat"
+Aboroos Games. Made with the help of AI tools. No image, music or voice generator was used (as written in the originals).
+
+| What | Where from | Licence |
+|---|---|---|
+| Cat, kittens, hats, arm, stream, glass (js/lib1.js, js/lib2.js) | unchanged copies from our live show, up23/live/js; those come from our own games and films | own |
+| Vessels (js/vessels.js) | copy from up23/live/js/vessels.js. Changed: layers are drawn at the size of the screen | own |
+| Some cat and vessel helpers (js/kit.js) | adapted from up23/live/js/show.js | own |
+| Rounds, clock, worlds, hourglass, fish, alarm clock (js/games.js, js/main.js, js/kit.js) | new for this game | own |
+| Tunes: Dulcimer Dance, Sunny Souq, Little Puzzle | our own pack Cozy Loops (assets_work/c/out/WAV/Loops), played with the FluidR3 GM sound font, (c) 2000-2002, 2008 Frank Wen, 2008 Toby Smithe | melody own, instruments MIT (notice: assets_shop/c/INSTRUMENT_NOTICE.txt) |
+| tap, clack, drop, tick, creak, plop | SFX Kit by Wyzowl, already used in our games | CC0 1.0 |
+| meow 1 to 3, mrrp, purr, yawn, eep | sound folders of our own games (catnap, game6). eep is computed by game6/tools/voices.py; for the others the originals say "partly own, partly SFX Kit (CC0)", because the build files do not name the source | own / CC0 |
+| pop, boing, gulp, bell, whoosh, splash, the sound of pouring | computed by our code (up20/hook/work/mix.py, up23/live/tools/build_snd.py) | own |
+| Baloo 2 by Ek Type (js/font.css) | same file as in our films | SIL OFL 1.1 |
+
+Sounds were only converted to WAV and MP3 (tools/build_snd.py), because Ogg does not play in every Safari.
