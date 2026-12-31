@@ -485,7 +485,7 @@ const T_={
  ar:{q:'أيّ كوب؟',r:'من أين بدأ؟',w:'أين يهبط #؟',c:'انظر بسرعة!',yes:['نعم!','صحيح!','ذكي!','ممتاز!'],no:'لا!',nc:'قطة جديدة!',again:'حاول مجددًا',next:'التالي',lost:'انتهت القلوب',lostt:'تبدأ هذه الألغاز الخمسة من جديد.',ad:'قلب إضافي',play:'العب',tag:'اتبع الأنبوب واختر الكوب.',set:'الجولة',all:'عندك كل القطط الـ13!',late:'تأخرت!',streak:'على التوالي',tap:'اختر كوبًا'},
  es:{q:'¿QUÉ VASO?',r:'¿DÓNDE EMPEZÓ?',w:'¿DÓNDE CAE #?',c:'¡MIRA RÁPIDO!',yes:['¡SÍ!','¡CORRECTO!','¡GENIAL!','¡PERFECTO!'],no:'¡UY!',nc:'¡Gato nuevo!',again:'Otra vez',next:'Siguiente',lost:'Sin corazones',lostt:'Estos cinco retos empiezan de nuevo.',ad:'Un corazón más',play:'Jugar',tag:'Sigue el tubo. Elige el vaso.',set:'Ronda',all:'¡Tienes los 13 gatos!',late:'¡TARDE!',streak:'seguidos',tap:'Toca un vaso'},
  pt:{q:'QUAL COPO?',r:'DE ONDE SAIU?',w:'ONDE CAI #?',c:'OLHE RÁPIDO!',yes:['SIM!','CERTO!','BOA!','PERFEITO!'],no:'OPA!',nc:'Gato novo!',again:'De novo',next:'Próximo',lost:'Sem corações',lostt:'Estes cinco desafios recomeçam.',ad:'Mais um coração',play:'Jogar',tag:'Siga o tubo. Escolha o copo.',set:'Rodada',all:'Você tem os 13 gatos!',late:'TARDE!',streak:'seguidos',tap:'Toque num copo'},
- fr:{q:'QUEL VERRE ?',r:"D'OÙ VIENT-IL ?",w:'OÙ TOMBE # ?',c:'REGARDE VITE !',yes:['OUI !','EXACT !','BRAVO !','PARFAIT !'],no:'OUPS !',nc:'Nouveau chat !',again:'Encore',next:'Suivant',lost:'Plus de cœurs',lostt:'Ces cinq énigmes recommencent.',ad:'Un cœur de plus',play:'Jouer',tag:'Suis le tube. Choisis le verre.',set:'Manche',all:'Tu as les 13 chats !',late:'TROP TARD !',streak:"d'affilée",tap:'Touche un verre'},
+ fr:{q:'QUEL VERRE ?',r:"D'OÙ VIENT-IL ?",w:'OÙ TOMBE # ?',c:'REGARDE VITE !',yes:['OUI !','EXACT !','BRAVO !','PARFAIT !'],no:'OUPS !',nc:'Nouveau chat !',again:'Encore',next:'Suivant',lost:'Plus de cœurs',lostt:'Ces cinq énigmes recommencent.',ad:'Un cœur de plus',play:'Jouer',tag:'Suis le tube. Choisis le verre.',set:'Manche',all:'Tu as les 13 chats !',late:'TROP TARD !',streak:"d'affilée",tap:'Touche un verre'},
  de:{q:'WELCHER BECHER?',r:'WO KAM ER HEREIN?',w:'WO LANDET #?',c:'SCHAU SCHNELL!',yes:['JA!','RICHTIG!','SCHLAU!','PERFEKT!'],no:'HOPPLA!',nc:'Neue Katze!',again:'Nochmal',next:'Weiter',lost:'Keine Herzen mehr',lostt:'Diese fünf Rätsel beginnen neu.',ad:'Noch ein Herz',play:'Spielen',tag:'Folge dem Rohr. Wähle den Becher.',set:'Runde',all:'Du hast alle 13 Katzen!',late:'ZU SPÄT!',streak:'in Folge',tap:'Tippe auf einen Becher'}};
 let lang='en';{const p=new URLSearchParams(location.search).get('lang');const b=(p||navigator.language||'en').toLowerCase().slice(0,2);if(T_[b])lang=b}
 let TX=T_[lang];
@@ -503,8 +503,8 @@ const sfx=(n,r=1,v=1)=>{if(!AC||!BUF[n]||!S.snd)return;const s=AC.createBufferSo
 const tone=(f0,f1,d,v=.25,ty='sine')=>{if(!AC||!S.snd)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(GS);o.start(t);o.stop(t+d+.02)};
 document.addEventListener('visibilitychange',vol);
 // ---------- view ----------
-let VW=1,VHp=1,SC=1,OX=0,OY=0,DP=1;
-function size(){DP=Math.min(window.devicePixelRatio||1,2);const w=innerWidth,h=innerHeight;VW=Math.max(1,Math.round(w*DP));VHp=Math.max(1,Math.round(h*DP));cvs.width=VW;cvs.height=VHp;SC=Math.min(VW/1080,VHp/VH);OX=(VW-1080*SC)/2;OY=Math.max(0,(VHp-VH*SC)*.62);if(Q)layers(Q);bgc=null}
+let WIDE=false,VW=1,VHp=1,SC=1,OX=0,OY=0,DP=1;
+function size(){DP=Math.min(window.devicePixelRatio||1,2);const w=innerWidth,h=innerHeight;VW=Math.max(1,Math.round(w*DP));VHp=Math.max(1,Math.round(h*DP));cvs.width=VW;cvs.height=VHp;WIDE=VW/VHp>1.3;const hh=WIDE?VH:1650;SC=Math.min(VW/1080,VHp/hh);OX=(VW-1080*SC)/2;OY=(WIDE?0:120*SC)+Math.max(0,(VHp-hh*SC)*.62);if(Q)layers(Q);bgc=null}
 addEventListener('resize',size);
 let bgc=null;const PAL=['hit','lilac','mint','sun','pink'];
 function backdrop(g,n){if(!bgc||bgc.n!=n){bgc=mk(VW,VHp);bgc.n=n;const x=bgc.getContext('2d'),p=PALS[n];x.fillStyle=p[0];x.fillRect(0,0,VW,VHp);x.setTransform(SC,0,0,SC,OX,OY);x.fillStyle=p[1];x.beginPath();x.arc(540,800,640,0,TAU);x.fill();x.fillStyle=p[2];x.beginPath();x.arc(540,800,440,0,TAU);x.fill();
@@ -598,14 +598,15 @@ function step(dt){clock+=dt;if(!Q)return;Q.t+=dt;
   once('a',0,()=>{tone(700,160,.28,.35);sfx('s_pour',1.25,.7)});once('b',.35,()=>sfx('c_wah',1.3,.4));once('c',w.Ln/Q.V,()=>sfx(Q.rev?'c_mrrp':'s_splash',1.2,.5));
   const T1=(w.Ln+(Q.rev?Q.LEN*.7:GAP+Q.LEN))/Q.V;once('d',T1,()=>{tone(330,700,.12,.4);sfx('c_mrrp',1.1,.5);finish()});
   if(Q.ph=='end'){Q.et+=dt;if(Q.et>(Q.ok?1.25:1.75)&&mode=='play')after()}}}
-function hud(g){if(!Q)return;const top=-OY/SC,y=Math.max(top+72,OY/SC>120?-90:70),L=Math.max(-OX/SC,-200)+(OX/SC>200?0:0),Rr=1080-L;
+function hud(g){if(!Q)return;const top=-OY/SC,y=(WIDE?56:Math.max(top+62,-90)),L=Math.max(-OX/SC,-200)+(OX/SC>200?0:0),Rr=1080-L;
  // progress of the five puzzles
  for(let i=0;i<5;i++){const x=540+(i-2)*66;g.beginPath();g.arc(x,y,22,0,TAU);g.fillStyle=i<S.r?'#7ee06a':i==S.r?'#ffd23e':'#ffffff66';g.fill();g.strokeStyle=INK;g.lineWidth=8;g.stroke()}
  for(let i=0;i<3;i++)heart(g,64+i*74,y,30,i<S.h?'#ff5f86':'#6b7fa0');
  g.save();g.translate(1016,y);sh(g,rr(-40,-40,80,80,24),'#fff',{s:5,w:8});g.fillStyle=INK;g.fill(svgP('M-22 -9 L-10 -9 L4 -22 L4 22 L-10 9 L-22 9Z'));g.strokeStyle=INK;g.lineWidth=6;g.lineCap='round';if(S.snd){g.beginPath();g.arc(4,0,14,-.8,.8);g.stroke();g.beginPath();g.arc(4,0,24,-.7,.7);g.stroke()}else{g.beginPath();g.moveTo(12,-9);g.lineTo(28,9);g.moveTo(28,-9);g.lineTo(12,9);g.stroke()}g.restore();hud.sy=y;
- const q=quest(),e=Q.ph=='end'?Q.et:Q.t;let z=118;g.font=`800 ${z}px Baloo,BalooAr`;const w=g.measureText(q).width;if(w>930)z*=930/w;txt(g,q,540,y+128,z,Q.ph=='end'?(Q.ok?'#8dff7a':'#ff9aa8'):'#ffd23e',{k:1+.3*Math.exp(-e*11)});
- if(S.run>=3&&Q.ph=='end'&&Q.ok)txt(g,S.run+' '+TX.streak,540,y+222,54,'#fff');
- if(Q.P.time&&Q.ph=='ask'){const k=clamp(Q.left/Q.P.time,0,1);sh(g,rr(240,y+200,600,30,15),'#ffffff88',{s:0,w:8});g.fillStyle=k<.3?'#ff5f6f':'#7ee06a';g.fill(rr(246,y+206,Math.max(12,588*k),18,9))}}
+ const q=quest(),e=Q.ph=='end'?Q.et:Q.t,k=1+.3*Math.exp(-e*11),cl=Q.ph=='end'?(Q.ok?'#8dff7a':'#ff9aa8'):'#ffd23e',bar=(x,yy,w)=>{if(!(Q.P.time&&Q.ph=='ask'))return;const k=clamp(Q.left/Q.P.time,0,1);sh(g,rr(x-w/2,yy,w,30,15),'#ffffff88',{s:0,w:8});g.fillStyle=k<.3?'#ff5f6f':'#7ee06a';g.fill(rr(x-w/2+6,yy+6,Math.max(12,(w-12)*k),18,9))};
+ if(WIDE){const pw=OX/SC,cx=-pw/2-10,mw=pw-90;let z=124,L;for(;;z-=6){g.font=`800 ${z}px Baloo,BalooAr`;L=[];for(const w of q.split(' ')){const n=L.length?L[L.length-1]+' '+w:w;if(L.length&&g.measureText(n).width<mw)L[L.length-1]=n;else L.push(w)}if(z<44||L.length<4&&L.every(l=>g.measureText(l).width<mw))break}
+  const lh=z*1.02,y0=640-lh*(L.length-1)/2;L.forEach((l,i)=>txt(g,l,cx,y0+i*lh,z,cl,{k}));if(S.run>=3&&Q.ph=='end'&&Q.ok)txt(g,S.run+' '+TX.streak,cx,y0+L.length*lh+10,54,'#fff');bar(cx,y0+L.length*lh-10,Math.min(520,mw))}
+ else{let z=118;g.font=`800 ${z}px Baloo,BalooAr`;const w=g.measureText(q).width;if(w>930)z*=930/w;txt(g,q,540,y+128,z,cl,{k});if(S.run>=3&&Q.ph=='end'&&Q.ok)txt(g,S.run+' '+TX.streak,540,y+216,54,'#fff');bar(540,y+198,600)}}
 function frame(){const g=X;backdrop(g,Q?Q.pal:'hit');if(!Q)return;const u=Q.ph=='in'?1-eo(seg(Q.t,0,.45)):0,o=Q.ph=='end'&&Q.ok&&Q.et>1.02?ei(seg(Q.et,1.02,1.25)):Q.ph=='end'&&!Q.ok&&Q.et>1.5?ei(seg(Q.et,1.5,1.75)):0,W_=VW/SC;g.save();g.translate(u*W_-o*W_,0);drawQ(g,Q,clock);g.restore();if(mode!='menu')hud(g)}
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;if(paused||window.HOLD)return;if(mode=='play'||mode=='menu')step(dt);else clock+=dt;frame();if(mode=='card')cardDraw()}
 // ---------- cards ----------
